@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun TipScreen() {
     var sum by remember { mutableStateOf("") }
-
+    var count by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -52,6 +52,18 @@ fun TipScreen() {
             TextField(
                 value = sum,
                 onValueChange = { sum = it },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(top = 8.dp)
+        ) {
+            Text("Количество блюд: ")
+            TextField(
+                value = count,
+                onValueChange = { count = it },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(1f)
             )
