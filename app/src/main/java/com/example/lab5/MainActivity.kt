@@ -41,6 +41,7 @@ class MainActivity : ComponentActivity() {
 fun TipScreen() {
     var sum by remember { mutableStateOf("") }
     var count by remember { mutableStateOf("") }
+    var tips by remember { mutableStateOf(0f) }
 
     Column(
         modifier = Modifier
@@ -68,7 +69,21 @@ fun TipScreen() {
                 modifier = Modifier.weight(1f)
             )
         }
-
+        Spacer(Modifier.height(24.dp))
+        Text("Чаевые:")
+        Slider(
+            value = tips,
+            onValueChange = { tips = it },
+            valueRange = 0f..25f,
+            steps = 24
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text("0")
+            Text("25")
+        }
     }
 
 
