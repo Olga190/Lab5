@@ -43,6 +43,20 @@ fun TipScreen() {
     var count by remember { mutableStateOf("") }
     var tips by remember { mutableStateOf(0f) }
 
+
+
+    val discount = remember(count) {
+        val c = count.toIntOrNull() ?: 0
+        when {
+            c in 1..2 -> 3
+            c in 3..5 -> 5
+            c in 6..10 -> 7
+            c > 10 -> 10
+            else -> 0
+        }
+    }
+
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -90,7 +104,10 @@ fun TipScreen() {
             Text("Скидка:", modifier = Modifier.padding(end = 8.dp))
             listOf(3, 5, 7, 10).forEach { d ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    RadioButton(selected = false, onClick = {})
+                    RadioButton(
+                        selected = discount == d,
+                        onClick = {}
+                    )
                     Text("$d%")
                 }
             }
