@@ -84,6 +84,17 @@ fun TipScreen() {
             Text("0")
             Text("25")
         }
+
+        Spacer(Modifier.height(24.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Скидка:", modifier = Modifier.padding(end = 8.dp))
+            listOf(3, 5, 7, 10).forEach { d ->
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    RadioButton(selected = false, onClick = {})
+                    Text("$d%")
+                }
+            }
+        }
     }
 
 
